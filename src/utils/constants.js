@@ -45,3 +45,7 @@ export const sampleArticles = [
     image: "https://picsum.photos/400/272?random=5",
   },
 ];
+
+export const BASE_URL = import.meta.env.PROD
+  ? "https://api.news-explorer.ftp.sh"
+  : "http://localhost:3000";

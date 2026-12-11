@@ -22,7 +22,7 @@ export function getNews(query) {
       data.articles.map((article) => ({
         keyword: query,
         title: article.title,
-        text: article.description,
+        text: article.description || "No description available",
         date: article.publishedAt,
         source: article.source.name,
         link: article.url,

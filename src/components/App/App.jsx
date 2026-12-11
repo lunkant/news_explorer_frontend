@@ -2,7 +2,6 @@ import { Routes, Route } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { signUp, signIn, getUser } from "../../utils/auth.js";
 import { setToken, getToken, removeToken } from "../../utils/token.js";
-import { savedArticle, removeSavedArticle } from "../../utils/api.js";
 import { getNews } from "../../utils/newsApi.js";
 import Header from "../Header/Header.jsx";
 import Main from "../Main/Main.jsx";
@@ -12,6 +11,11 @@ import RegisterModal from "../RegisterModal/RegisterModal.jsx";
 import SuccessModal from "../SuccessModal/SuccessModal.jsx";
 import ProtectedRoute from "../ProtectedRoute/ProtectedRoute.jsx";
 import Footer from "../Footer/Footer.jsx";
+import {
+  savedArticle,
+  removeSavedArticle,
+  getSavedArticles,
+} from "../../utils/api.js";
 function App() {
   const [activeModal, setActiveModal] = useState("");
   const [currentUser, setCurrentUser] = useState(null);
@@ -83,9 +87,12 @@ function App() {
     const token = getToken();
     if (!token) return;
     getUser(token)
-      .then(({ data }) => {
-        setCurrentUser(data);
+      .then((user) => {
+        setCurrentUser(user);
         setIsLoggedIn(true);
+        return getSavedArticles().then((articles) =>
+          setSavedArticles(articles),
+        );
       })
       .catch(() => {
         removeToken();
@@ -99,10 +106,13 @@ function App() {
         setToken(token);
         return getUser(token);
       })
-      .then(({ data }) => {
-        setCurrentUser(data);
+      .then((user) => {
+        setCurrentUser(user);
         setIsLoggedIn(true);
         closeModal();
+        return getSavedArticles().then((articles) =>
+          setSavedArticles(articles),
+        );
       })
       .catch(console.error);
   };

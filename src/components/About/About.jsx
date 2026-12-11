@@ -1,5 +1,5 @@
 import "./About.css";
-import authorImage from "../../images/Mardochee_pic.jpg";
+import authorImage from "../../images/author_image_new.jpeg";
 
 function About() {
   return (
@@ -14,7 +14,12 @@ function About() {
           science on Codecademy, including Python, to strengthen my foundations
           in programming.
         </p>
-        <p className="about__description"> stuff</p>
+        <p className="about__description">
+          {" "}
+          This project brought together everything I learned at TripleTen, from
+          responsive layouts to secure APIs and cloud deployment. I'm now
+          looking for opportunities to keep growing as a full-stack developer.
+        </p>
       </div>
     </section>
   );
